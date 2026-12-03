@@ -26,6 +26,7 @@
 - **שמות מקומות:** ברובם מאתר התנ״ך של [מכללת הרצוג (hatanakh.com)](https://www.hatanakh.com/places); אתרים חשמונאיים חסרים שם סומנו לפי ויקיפדיה ואטלסים, וחלקם כמשוערים.
 - **המפה:** קו חוף וים המלח מ־[Natural Earth](https://www.naturalearthdata.com/) (נחלת הכלל). סיווג אזורי הנוף לפי נתוני גובה מ־AWS Terrain Tiles (Mapzen/Nextzen), ובהם בין השאר SRTM ו־USGS, לפי [דרישת הייחוס](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 - **גופנים:** [Frank Ruhl Libre](https://github.com/fontef/frankruhllibre) (יאנק יונטף / Fontef) ו־[Assistant](https://github.com/hafontia/Assistant) (העברית: בן נתן), שניהם ברישיון [SIL Open Font License 1.1](https://scripts.sil.org/OFL).
+- **תצלומי השטח היום:** ויקישיתוף ופיקיוויקי, ברישיון חופשי. פירוט הצלמים והרישיונות ב־[credits.html](credits.html) (קרבות 1, 2, 3 ו־5).
 - **ספר חשמונאים א׳:** ציטוטים קצרים לפי תרגום אברהם כהנא, כפי שמצוין בלוחות הקרב. פסוקי תנ״ך בנוסח המסורה.
 
 לשימוש חינוכי שאינו מסחרי. הזכויות בחומרים של צדדים שלישיים נשארות בידי בעליהן. לבקשת הסרה או בירור זכויות אפשר לפנות דרך [GitHub Issues](https://github.com/YH-EDU/chanukiyat-hakravot/issues).
