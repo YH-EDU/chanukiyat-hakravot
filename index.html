@@ -645,6 +645,10 @@ header { padding-left: calc(var(--side) * 0.62); padding-right: calc(var(--side)
 .pb-source { font-size: clamp(10px, 1.35vh, 14px); color: var(--muted); margin-top: 0.6vh; line-height: 1.4; }
 .pb-map { margin: 4.2vh 0 0; min-width: 0; display: flex; flex-direction: column; gap: 0.6vh; align-items: stretch; }
 .pb-map svg.rmap { width: 100%; height: auto; max-height: 72vh; border-radius: 12px; border: 2px solid #e8c65a; background: #9ec8de; display: block; }
+.panel-battle .pb-map svg.rmap { max-height: 56vh; }
+@media (max-height: 850px) {
+  .panel-battle .pb-map svg.rmap { max-height: 42vh; }
+}
 .pb-map figcaption { font-size: clamp(12px, 1.7vh, 18px); color: #f3e6c6; line-height: 1.35; text-align: start; }
 .pb-map .mapcredit { font-size: clamp(9px, 1.15vh, 12px); color: var(--muted); line-height: 1.35; }
 .pb-map .mapnote { color: #ffd98a; font-size: clamp(11px, 1.5vh, 16px); }
@@ -717,20 +721,94 @@ header { padding-inline: calc(var(--side) * 0.55); }
 .panel-battle .body .terrain b { color: #9fd0ee; }
 .panel-battle .body .terrain em { display: block; font-style: normal; color: #ffd98a; margin-top: 0.3vh; }
 .panel-battle .body .terrain em::before { content: "פרשנות: "; font-weight: 800; }
-.media { display: flex; align-items: center; gap: 1.2vw; margin-top: 0.8vh; }
-.site-today { display: none; margin: 0; flex: none; }
-.site-today.on { display: block; }
-.site-today figcaption {
-  font-size: clamp(10px, 1.3vh, 13px);
+/* media strip at the bottom of the battle panel */
+.media-strip {
+  --tile: clamp(112px, 9.6vw, 148px);
+  margin-top: 2.2vh;
+  padding-top: 1.8vh;
+  border-top: 1px solid rgba(232,198,90,0.28);
+}
+.media-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.35rem 1.55rem;
+  justify-content: flex-start;
+}
+.site-gallery { display: contents; }
+.media-item, .media-play { margin: 0; flex: none; width: var(--tile); }
+.media-strip .thumb {
+  padding: 0;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  cursor: zoom-in;
+  width: var(--tile);
+  height: calc(var(--tile) * 0.7);
+  flex: none;
+  line-height: 0;
+  position: relative;
+  display: block;
+}
+.media-strip .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media-strip .thumb::after {
+  content: "הגדלה";
+  position: absolute;
+  bottom: 4px;
+  inset-inline-start: 4px;
+  background: rgba(0,0,0,.65);
+  color: #fff;
+  font: 700 11px Assistant, sans-serif;
+  padding: 1px 6px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+.media-item figcaption, .media-play .vnote {
+  font-size: clamp(10px, 1.25vh, 13px);
   color: var(--gold);
   text-align: center;
-  margin-top: 0.35vh;
+  margin-top: 0.45vh;
   font-weight: 700;
   line-height: 1.3;
 }
+.media-play .vnote { color: var(--muted); font-weight: 600; }
+.media-play .vbtn {
+  width: 100%;
+  height: calc(var(--tile) * 0.7);
+  border-radius: 8px;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 0.35em 0.45em;
+  gap: 0.3em;
+  font-size: clamp(12px, 1.55vh, 16px);
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+.id-note {
+  display: none;
+  margin: 1.15vh 0 0;
+  font-size: clamp(12px, 1.6vh, 16px);
+  line-height: 1.5;
+  color: #f3e6c6;
+}
+.id-note.on { display: block; }
+.id-note b { color: var(--gold); font-weight: 800; }
 #site-overlay { z-index: 65; }
 #site-overlay .vpanel { width: min(1180px, 94%); background: #0c0a08; border: 2px solid var(--gold); border-radius: 14px; padding: 2.4vh 1.2vw 1.4vh; position: relative; }
-#site-overlay img { width: 100%; max-height: 78vh; object-fit: contain; display: block; border-radius: 8px; background: #0c0a08; }
+#site-overlay img { width: 100%; max-height: 70vh; object-fit: contain; display: block; border-radius: 8px; background: #0c0a08; }
+#site-nav { display: none; justify-content: center; align-items: center; gap: 1.1rem; margin-top: 1.1vh; }
+#site-nav button {
+  appearance: none; cursor: pointer;
+  background: transparent; color: var(--gold);
+  border: 1px solid rgba(232,198,90,0.55);
+  border-radius: 8px; padding: 0.4vh 0.9vw;
+  font: 700 clamp(13px, 1.7vh, 16px) Assistant, sans-serif;
+}
+#site-nav button:hover { background: rgba(232,198,90,0.12); }
+#site-count { color: #f3e6c6; font-weight: 700; font-size: clamp(13px, 1.7vh, 16px); }
+#site-ident { margin-top: 0.8vh; font-size: clamp(12px, 1.55vh, 16px); line-height: 1.45; color: #f3e6c6; }
 .thumb { padding: 0; border: 2px solid var(--gold); border-radius: 8px; overflow: hidden; background: #000; cursor: zoom-in; width: clamp(110px, 11vw, 190px); flex: none; line-height: 0; position: relative; }
 .thumb img { width: 100%; height: auto; display: block; }
 .thumb::after { content: "הגדלה"; position: absolute; bottom: 4px; inset-inline-start: 4px; background: rgba(0,0,0,.65); color: #fff; font: 700 11px Assistant, sans-serif; padding: 1px 6px; border-radius: 6px; line-height: 1.4; }
@@ -739,6 +817,7 @@ header { padding-inline: calc(var(--side) * 0.55); }
 .vbtn .tri { width: 0; height: 0; border-top: .5em solid transparent; border-bottom: .5em solid transparent; border-inline-start: .85em solid #1b1408; }
 .vbtn small { font-weight: 700; opacity: .8; }
 .vnote { font-size: clamp(10px, 1.3vh, 13px); color: var(--muted); margin-top: .3vh; }
+
 .pb-map .akey { font-size: clamp(11px, 1.5vh, 16px); color: #f3e6c6; display: none; gap: 1.2em; }
 .pb-map .akey i { display: inline-block; width: 1.6em; height: 0.3em; vertical-align: middle; margin-inline-end: .4em; border-radius: 2px; }
 .pb-map .akey .r i { background: #9b1c12; } .pb-map .akey .b i { background: #14407f; }
@@ -939,19 +1018,6 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
           <h2 id="panel-title"></h2>
           <p class="meta" id="panel-meta"></p>
           <div class="body" id="panel-body"></div>
-          <div class="media">
-            <figure class="site-today" id="site-today">
-              <button type="button" class="thumb" id="site-btn" aria-label="הגדלת תצלום השטח היום">
-                <img id="site-img" alt="">
-              </button>
-              <figcaption id="site-cap">השטח היום</figcaption>
-            </figure>
-            <button type="button" class="thumb" id="thumb-btn" aria-label="הגדלת התמונה מן הסרט"><img id="thumb-img" alt="איור מן הסרט המתאר את הקרב"></button>
-            <div>
-              <button type="button" class="vbtn" id="vid-btn"><span class="tri"></span>צפו בקטע מהסרט <small id="vid-dur"></small></button>
-              <div class="vnote">הסרט: ״ויהודה עוד עומדת״ · תמונה וקטע מתוכו</div>
-            </div>
-          </div>
           <p class="pb-source">מקורות: ספר חשמונאים א׳ (תרגום כהנא, פרקים ג–ט) · כתבת ישי פלג על ז׳אבו, ״מקור ראשון״</p>
         </div>
         <figure class="pb-map">
@@ -969,6 +1035,20 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
           <figcaption><span id="pb-place"></span><br><span class="mapnote" id="pb-note"></span></figcaption>
           <div class="mapcredit">מפה: אזורי הנוף מנתוני גובה פתוחים (AWS Terrain Tiles), קו חוף וים המלח: Natural Earth. שמות המקומות ומיקומם: אתר התנ״ך (hatanakh.com); גופנא, מודיעין והאתרים החשמונאיים: ויקיפדיה ואטלסים. הדרכים סכמטיות. סימון מקווקו = מיקום משוער.</div>
         </figure>
+      </div>
+      <div class="media-strip" id="media-strip">
+        <div class="media-row">
+          <div class="media-play" id="media-play">
+            <button type="button" class="vbtn" id="vid-btn"><span class="tri"></span>צפו בקטע מהסרט <small id="vid-dur"></small></button>
+            <div class="vnote">הסרט: ״ויהודה עוד עומדת״ · תמונה וקטע מתוכו</div>
+          </div>
+          <figure class="media-item" id="film-still">
+            <button type="button" class="thumb" id="thumb-btn" aria-label="הגדלת התמונה מן הסרט"><img id="thumb-img" alt="איור מן הסרט המתאר את הקרב"></button>
+            <figcaption>מאיורי הסרט</figcaption>
+          </figure>
+          <div id="site-gallery" class="site-gallery"></div>
+        </div>
+        <p class="id-note" id="id-note"></p>
       </div>
     </article>
   </div>
@@ -1004,6 +1084,12 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
       <button class="close" type="button" id="btn-close-site">סגירה</button>
       <h3 id="site-title" class="vt">השטח היום</h3>
       <img id="site-big" alt="">
+      <div class="site-nav" id="site-nav">
+        <button type="button" id="site-prev">הקודם</button>
+        <span id="site-count"></span>
+        <button type="button" id="site-next">הבא</button>
+      </div>
+      <p class="id-note on" id="site-ident"></p>
       <div class="vsrc" id="site-credit"></div>
     </div>
   </div>
@@ -1172,28 +1258,42 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
   const siteOverlay = document.getElementById("site-overlay");
   const SITE_PHOTOS = {
     "1": {
-      src: "terrain/gophna.jpg",
-      alt: "הרי גופנא היום, מבט על הגבעות סביב הכפר",
-      cap: "השטח היום · הרי גופנא",
-      credit: "צילום: יעקב, ויקישיתוף, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Jifna4458.jpg"
+      ident: "השערת הזיהוי: מקום הקרב המדויק אינו ידוע. בין ההצעות: מעלה לבונה, או ואדי חרמיה (נחל החֲרַמִיָּה) מצפון לסילוואד, בדרך שבין שומרון לירושלים (ויקיפדיה, Battle of the Ascent of Lebonah).",
+      photos: [
+        { src: "terrain/gophna.jpg", alt: "הרי גופנא היום, מבט על הגבעות סביב הכפר ג׳פנא", short: "הרי גופנא", cap: "השטח היום · הרי גופנא (ג׳פנא)", credit: "צילום: יעקב, ויקישיתוף, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Jifna4458.jpg" },
+        { src: "terrain/jifna-hills.jpg", alt: "גבעות ומדרונות באזור ג׳פנא, הרי גופנא", short: "גבעות ג׳פנא", cap: "השטח היום · גבעות באזור ג׳פנא", credit: "צילום: יעקב, ויקישיתוף, CC BY-SA 3.0. https://commons.wikimedia.org/wiki/File:Jifna4462.jpg" },
+        { src: "terrain/haramiya.jpg", alt: "ואדי חרמיה היום: כביש 60 בבקעה הצרה בין הגבעות", short: "ואדי חרמיה", cap: "השטח היום · ואדי חרמיה (נחל החֲרַמִיָּה), כביש 60 בבקעה הצרה מצפון לסילוואד", credit: "צילום: הא בהא טליה, ויקישיתוף, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:ואדי_חרמיה_צומת_הואדי.jpg" },
+        { src: "terrain/levona.jpg", alt: "מעלה לבונה היום, יישוב על ראש גבעה וטרסות במדרון", short: "מעלה לבונה", cap: "השטח היום · מעלה לבונה, אחת ההצעות לזיהוי מקום הקרב. מבט ממצפה שילה", credit: "צילום: יעקב, ויקישיתוף, CC0. https://commons.wikimedia.org/wiki/File:Maale_Levona_9643.jpg" }
+      ]
     },
     "2": {
-      src: "terrain/beth-horon.jpg",
-      alt: "מעלה בית חורון היום: מבט מן ההר אל עבר המישור",
-      cap: "השטח היום · מעלה בית חורון",
-      credit: "צילום: ד״ר אבישי טייכר, באמצעות פיקיוויקי, CC BY 2.5. https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9676_matat_look-out_in_bet-horon.jpg"
+      ident: "הזיהוי: מעלה בית חורון הוא הדרך בין בית חורון העליון (בית עור אל־פוקא) לבית חורון התחתון (בית עור א־תחתא), היורדת מערבה אל עמק איילון. זיהוי זה מקובל על פי הספר ועל פי השמות השמורים במקום (ויקיפדיה, בית חורון).",
+      photos: [
+        { src: "terrain/beth-horon-ridge.jpg", alt: "רכס בית חורון היום, מבט ממערב: בית חורון התחתון, המעלה, ובית חורון העליון, עם תוויות", short: "הרכס והמעלה", cap: "השטח היום · רכס בית חורון, מבט ממערב (מגבעת התיתורה במודיעין). התוויות נוספו על התצלום", credit: "צילום: יעקב, ויקישיתוף, CC BY-SA 4.0. עובד עבור האתר (נחתך והוספו תוויות וחיצים). https://commons.wikimedia.org/wiki/File:Beit_Ur_ElTahta,_Fuqqa_and_Horon1536.jpg" },
+        { src: "terrain/beth-horon.jpg", alt: "מעלה בית חורון היום: מבט מן ההר אל עבר המישור", short: "מן ההר אל המישור", cap: "השטח היום · מבט ממצפור מתת בבית חורון, מערבה אל עבר עמק איילון והמישור — הכיוון שאליו נרדפו הסלווקים", credit: "צילום: ד״ר אבישי טייכר, באמצעות פיקיוויקי, CC BY 2.5. https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9676_matat_look-out_in_bet-horon.jpg" },
+        { src: "terrain/beth-horon-tahta.jpg", alt: "בית חורון התחתון (בית עור א־תחתא) היום, בתים לאורך המדרון", short: "בית חורון התחתון", cap: "השטח היום · בית חורון התחתון (בית עור א־תחתא)", credit: "צילום: מיכאלי, ויקישיתוף, CC0. https://commons.wikimedia.org/wiki/File:HPIMbeit-ur-a-tachta4505.jpg" },
+        { src: "terrain/beth-horon-upper.jpg", alt: "בית חורון העליון והיישוב בית חורון על הרכס, מבט ממערב", short: "בית חורון העליון", cap: "השטח היום · בית חורון העליון (משמאל) והיישוב בית חורון (מימין), מבט מגבעת התיתורה", credit: "צילום: יעקב, ויקישיתוף, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:UrElFuqqa_Beit_Horon1532.jpg" }
+      ]
     },
     "3": {
-      src: "terrain/ayalon.jpg",
-      alt: "עמק איילון היום, למרגלות ההרים, באזור אמאוס",
-      cap: "השטח היום · עמק איילון",
-      credit: "צילום: Ori~, עיבוד: MathKnight, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Ajalon_Panorama1.jpg"
+      ident: "",
+      photos: [
+        { src: "terrain/ayalon.jpg", alt: "עמק איילון היום, למרגלות ההרים, באזור אמאוס", short: "עמק איילון", cap: "השטח היום · עמק איילון", credit: "צילום: Ori~, עיבוד: MathKnight, CC BY 3.0. בתצוגה נחתך קטע מן הפנורמה המקורית. https://commons.wikimedia.org/wiki/File:Ajalon_Panorama1.jpg" }
+      ]
     },
     "5": {
-      src: "terrain/gush-etzion.jpg",
-      alt: "נוף גוש עציון היום, גבעות וטרסות באזור בית זכריה",
-      cap: "השטח היום · גוש עציון, אזור בית זכריה",
-      credit: "צילום: שוש שרת, באמצעות פיקיוויקי. פורסם בויקישיתוף כנחלת הכלל. https://commons.wikimedia.org/wiki/File:PikiWiki_22218_Gush_Etzion.jpg"
+      ident: "",
+      photos: [
+        { src: "terrain/gush-etzion.jpg", alt: "נוף גוש עציון היום, גבעות וטרסות באזור בית זכריה", short: "גוש עציון", cap: "השטח היום · גוש עציון, אזור בית זכריה", credit: "צילום: שוש שרת, באמצעות פיקיוויקי. פורסם בויקישיתוף כנחלת הכלל. https://commons.wikimedia.org/wiki/File:PikiWiki_22218_Gush_Etzion.jpg" }
+      ]
+    },
+    "7": {
+      ident: "השערת הזיהוי: באזור מצויות כמה חורבות בשם עדסה. בצלאל בר־כוכבא מציע את חרבת עדסה הסמוכה לגבעון, בהתאם למרחק שציין יוסף בן מתתיהו (כ־30 סטדיות מבית חורון). הצעות אחרות: איבל (ליד עטרות) ווויבינג (ליד פסגת זאב). הזיהוי אינו ודאי (ויקיפדיה, קרב חדשה).",
+      photos: []
+    },
+    "8": {
+      ident: "השערת הזיהוי: פ׳־מ׳ איבל זיהה את אלעשה עם חירבת אל־עשי במבואותיה הדרומיים של רמאללה, סמוך לאל־בירה (שלדעתו היא בארות שבה חנה בקכידס). יש הצעות אחרות, ובהן חרבת לעסה במעלה בית חורון (ויקיפדיה, קרב אלעשה).",
+      photos: []
     }
   };
 
@@ -1347,24 +1447,16 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
     if (b.zabo) addP(body, "zabo", "ז׳אבו:", b.zabo);
     document.getElementById("pb-place").textContent = (b.id === "shamash" ? "" : "קרב " + b.n + ": ") + b.place;
     document.getElementById("pb-note").textContent = b.note || "";
-    const th = document.getElementById("th-" + id), tb = document.getElementById("thumb-btn");
-    if (th) { document.getElementById("thumb-img").src = th.src; tb.style.display = ""; } else { tb.style.display = "none"; }
-    const sp = SITE_PHOTOS[id], siteBox = document.getElementById("site-today");
-    if (sp) {
-      document.getElementById("site-img").src = sp.src;
-      document.getElementById("site-img").alt = sp.alt;
-      document.getElementById("site-cap").textContent = sp.cap;
-      siteBox.classList.add("on");
-      siteBox.setAttribute("data-credit", sp.credit);
-      siteBox.setAttribute("data-title", sp.cap);
-    } else {
-      siteBox.classList.remove("on");
-    }
+    const th = document.getElementById("th-" + id), filmStill = document.getElementById("film-still");
+    if (th) { document.getElementById("thumb-img").src = th.src; filmStill.style.display = ""; } else { filmStill.style.display = "none"; }
+    fillSiteGallery(id);
     const vb = document.getElementById("vid-btn");
+    const playBox = document.getElementById("media-play");
     if (b.clip) {
-      vb.style.display = ""; vb.setAttribute("data-clip", b.clip); vb.setAttribute("data-title", b.name);
+      vb.style.display = ""; playBox.style.display = "";
+      vb.setAttribute("data-clip", b.clip); vb.setAttribute("data-title", b.name);
       document.getElementById("vid-dur").textContent = b.clipdur ? "(" + b.clipdur + ")" : "";
-    } else { vb.style.display = "none"; }
+    } else { vb.style.display = "none"; playBox.style.display = "none"; }
     showBattleMap(id);
     closeMap();
     closeBio();
@@ -1402,12 +1494,57 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
     if (!imgOverlay.classList.contains("open")) return;
     imgOverlay.classList.remove("open"); imgOverlay.setAttribute("aria-hidden", "true");
   }
-  function openSitePhoto() {
-    const box = document.getElementById("site-today");
-    document.getElementById("site-big").src = document.getElementById("site-img").src;
-    document.getElementById("site-big").alt = document.getElementById("site-img").alt;
-    document.getElementById("site-title").textContent = box.getAttribute("data-title") || "השטח היום";
-    document.getElementById("site-credit").textContent = box.getAttribute("data-credit") || "";
+  let sitePhotos = [];
+  let siteIndex = 0;
+  let siteIdent = "";
+  function fillSiteGallery(id) {
+    const set = SITE_PHOTOS[id] || {};
+    const gal = document.getElementById("site-gallery");
+    const identEl = document.getElementById("id-note");
+    gal.innerHTML = "";
+    sitePhotos = set.photos || [];
+    siteIdent = set.ident || "";
+    siteIndex = 0;
+    if (siteIdent) {
+      identEl.textContent = siteIdent;
+      identEl.classList.add("on");
+    } else {
+      identEl.textContent = "";
+      identEl.classList.remove("on");
+    }
+    sitePhotos.forEach(function (p, i) {
+      const fig = document.createElement("figure");
+      fig.className = "media-item";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb";
+      btn.setAttribute("aria-label", "הגדלת " + (p.cap || "תצלום השטח היום"));
+      const img = document.createElement("img");
+      img.src = p.src;
+      img.alt = p.alt || "";
+      btn.appendChild(img);
+      btn.addEventListener("click", function (e) { e.stopPropagation(); openSitePhoto(i); });
+      const cap = document.createElement("figcaption");
+      cap.textContent = p.short || "השטח היום";
+      fig.appendChild(btn);
+      fig.appendChild(cap);
+      gal.appendChild(fig);
+    });
+  }
+  function showSiteIndex(i) {
+    if (!sitePhotos.length) return;
+    siteIndex = (i + sitePhotos.length) % sitePhotos.length;
+    const p = sitePhotos[siteIndex];
+    document.getElementById("site-big").src = p.src;
+    document.getElementById("site-big").alt = p.alt || "";
+    document.getElementById("site-title").textContent = p.cap || "השטח היום";
+    document.getElementById("site-credit").textContent = p.credit || "";
+    document.getElementById("site-ident").textContent = siteIdent;
+    document.getElementById("site-count").textContent = (siteIndex + 1) + " / " + sitePhotos.length;
+    document.getElementById("site-nav").style.display = sitePhotos.length > 1 ? "flex" : "none";
+  }
+  function openSitePhoto(i) {
+    showSiteIndex(typeof i === "number" ? i : 0);
     siteOverlay.classList.add("open"); siteOverlay.setAttribute("aria-hidden", "false");
     document.getElementById("btn-close-site").focus();
   }
@@ -1415,6 +1552,9 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
     if (!siteOverlay.classList.contains("open")) return;
     siteOverlay.classList.remove("open"); siteOverlay.setAttribute("aria-hidden", "true");
   }
+  function siteNext() { showSiteIndex(siteIndex + 1); }
+  function sitePrev() { showSiteIndex(siteIndex - 1); }
+
   function openOrig() {
     document.getElementById("orig-big").src = document.querySelector(".bio-orig-btn img").src;
     origOverlay.classList.add("open"); origOverlay.setAttribute("aria-hidden", "false");
@@ -1490,8 +1630,9 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
   document.getElementById("thumb-btn").addEventListener("click", openImg);
   document.getElementById("btn-close-vid").addEventListener("click", closeVideo);
   document.getElementById("btn-close-img").addEventListener("click", closeImg);
-  document.getElementById("site-btn").addEventListener("click", function (e) { e.stopPropagation(); openSitePhoto(); });
   document.getElementById("btn-close-site").addEventListener("click", closeSitePhoto);
+  document.getElementById("site-next").addEventListener("click", function (e) { e.stopPropagation(); siteNext(); });
+  document.getElementById("site-prev").addEventListener("click", function (e) { e.stopPropagation(); sitePrev(); });
   siteOverlay.addEventListener("click", function (e) { if (e.target === siteOverlay) closeSitePhoto(); });
   document.getElementById("btn-orig").addEventListener("click", function (e) { e.stopPropagation(); openOrig(); });
   document.getElementById("btn-close-orig").addEventListener("click", closeOrig);
@@ -1546,6 +1687,10 @@ svg.rmap .tarrow.macc text { fill: #0b3d8c; }
       closeMap();
       closeBio();
       return;
+    }
+    if (siteOverlay.classList.contains("open")) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); siteNext(); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); sitePrev(); return; }
     }
     if (overlay.classList.contains("open") && !vidOverlay.classList.contains("open") && !imgOverlay.classList.contains("open") && !siteOverlay.classList.contains("open")) {
       if (e.key === " " || e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); nextMapStep(); return; }

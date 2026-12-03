@@ -1,23 +1,59 @@
+# מקורות לתצלומי השטח — רישיון חופשי בלבד (ויקישיתוף / פיקיוויקי)
+
 gophna.jpg
   מקור: https://commons.wikimedia.org/wiki/File:Jifna4458.jpg
   תיאור: הרי גופנא (ג'פנא) היום
   צילום: יעקב, ויקישיתוף
   רישיון: CC BY-SA 3.0
-  https://creativecommons.org/licenses/by-sa/3.0
+
+jifna-hills.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Jifna4462.jpg
+  תיאור: גבעות באזור ג'פנא
+  צילום: יעקב, ויקישיתוף
+  רישיון: CC BY-SA 3.0
+
+haramiya.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:ואדי_חרמיה_צומת_הואדי.jpg
+  תיאור: ואדי חרמיה היום, כביש 60 בבקעה הצרה מצפון לסילוואד
+  צילום: הא בהא טליה, ויקישיתוף
+  רישיון: CC BY-SA 4.0
+
+levona.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Maale_Levona_9643.jpg
+  תיאור: מעלה לבונה היום, מבט ממצפה שילה
+  צילום: יעקב, ויקישיתוף
+  רישיון: CC0
+
+beth-horon-ridge.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Beit_Ur_ElTahta,_Fuqqa_and_Horon1536.jpg
+  תיאור: רכס בית חורון ממערב (גבעת התיתורה). נחתך והוספו תוויות וחיצים.
+  צילום: יעקב, ויקישיתוף
+  רישיון: CC BY-SA 4.0 (נגזרת — מסומן כעבוד)
+  עיבוד: חיתוך ותוויות עבריות (מכאן ירדו המכבים / המעבר הצר / שמות המקומות) עבור האתר
 
 beth-horon.jpg
   מקור: https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_9676_matat_look-out_in_bet-horon.jpg
   תיאור: מעלה בית חורון, מבט מן ההר אל עבר המישור
   צילום: ד"ר אבישי טייכר, באמצעות פיקיוויקי
   רישיון: CC BY 2.5
-  https://creativecommons.org/licenses/by/2.5
+
+beth-horon-tahta.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:HPIMbeit-ur-a-tachta4505.jpg
+  תיאור: בית חורון התחתון (בית עור א-תחתא) היום
+  צילום: מיכאלי, ויקישיתוף
+  רישיון: CC0
+
+beth-horon-upper.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:UrElFuqqa_Beit_Horon1532.jpg
+  תיאור: בית חורון העליון והיישוב בית חורון, מבט מגבעת התיתורה
+  צילום: יעקב, ויקישיתוף
+  רישיון: CC BY-SA 4.0
 
 ayalon.jpg
   מקור: https://commons.wikimedia.org/wiki/File:Ajalon_Panorama1.jpg
   תיאור: עמק איילון היום, מחורשת המגינים (נחתך מן הפנורמה למצב תצוגה)
   צילום: Ori~, עיבוד: MathKnight
   רישיון: CC BY 3.0
-  https://creativecommons.org/licenses/by/3.0
 
 gush-etzion.jpg
   מקור: https://commons.wikimedia.org/wiki/File:PikiWiki_22218_Gush_Etzion.jpg
