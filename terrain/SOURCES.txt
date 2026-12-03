@@ -55,6 +55,42 @@ ayalon.jpg
   צילום: Ori~, עיבוד: MathKnight
   רישיון: CC BY 3.0
 
+beit-sur.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Landschap_met_zicht_op_Beit_Sour,_Bestanddeelnr_255-5527.jpg
+  תיאור: מבט על האזור הכללי — נוף בית צור מצפון לחברון (שנות ה-50). נחתך מעט מן השמיים ומן החזית.
+  צילום: וילם ואן דה פול (Willem van de Poll), ארכיון הולנד
+  רישיון: CC0
+
+halhul-hills.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Halhoul_Mountain-Hebron.jpg
+  תיאור: מבט על האזור הכללי — גבעות חלחול והרי חברון. נחתך השוליים התחתון.
+  צילום: Bayan Abu-Tamma׳, ויקישיתוף
+  רישיון: CC BY-SA 3.0
+
+nabi-samuel-gibeon.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Otef-Yerushalaim-Nabi-Samuel-60921-north-el-jib.jpg
+  תיאור: מבט על האזור הכללי — מגבעת נבי סמואל צפונה לעבר אל-ג'יב (גבעון)
+  צילום: Bukvoed, ויקישיתוף
+  רישיון: CC BY 4.0
+
+benjamin-hills.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Otef-Yerushalaim-Nabi-Samuel-60920-north-el-jib-ramallah.jpg
+  תיאור: מבט על האזור הכללי — הרי בנימין ואל-ג'יב, ממבט נבי סמואל
+  צילום: Bukvoed, ויקישיתוף
+  רישיון: CC BY 4.0
+
+ramallah-hills.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Panorama_Ramallah_hills.jpg
+  תיאור: מבט על האזור הכללי — גבעות הזיתים מצפון-מערב לרמאללה. נחתך קטע מן הפנורמה.
+  צילום: Fjmustak, ויקישיתוף
+  רישיון: CC BY-SA 4.0
+
+beit-el.jpg
+  מקור: https://commons.wikimedia.org/wiki/File:Beit_El.jpg
+  תיאור: מבט על האזור הכללי — נוף באזור בית אל. נחתך לרוחב מן התצלום המקורי.
+  צילום: Orrling, ויקישיתוף
+  רישיון: CC BY-SA 3.0
+
 gush-etzion.jpg
   מקור: https://commons.wikimedia.org/wiki/File:PikiWiki_22218_Gush_Etzion.jpg
   תיאור: נוף גוש עציון, אזור בית זכריה
